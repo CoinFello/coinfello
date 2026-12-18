@@ -35,7 +35,7 @@ for (const [file, manifest] of Object.entries(manifests)) {
 const urls = {
   'mcp.json': readJson('mcp.json').mcpServers.coinfello.url,
   '.mcp.json': readJson('.mcp.json').mcpServers.coinfello.url,
-  'gemini-extension.json': manifests['gemini-extension.json'].mcpServers.coinfello.httpUrl,
+  'gemini-extension.json': manifests['gemini-extension.json'].mcpServers.coinfello.url,
   'server.json': manifests['server.json'].remotes[0].url
 }
 for (const [file, url] of Object.entries(urls)) {
