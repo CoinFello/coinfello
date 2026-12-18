@@ -1,0 +1,25 @@
+{
+  "name": "coinfello",
+  "version": "1.0.0",
+  "description": "Crypto wallet and onchain agent for your AI agent: balances, quotes, swaps, bridges, sends, earn, Hyperliquid perps and automations, inside a daily limit you set.",
+  "author": {
+    "name": "CoinFello",
+    "url": "https://coinfello.com"
+  },
+  "homepage": "https://docs.coinfello.com/agent/mcp",
+  "repository": "https://github.com/CoinFello/coinfello",
+  "license": "MIT",
+  "keywords": [
+    "crypto",
+    "wallet",
+    "defi",
+    "blockchain",
+    "web3",
+    "ethereum",
+    "onchain",
+    "mcp"
+  ],
+  "documentationUrl": "https://docs.coinfello.com/agent/mcp",
+  "privacyPolicyUrl": "https://coinfello.com/privacy-policy",
+  "termsOfServiceUrl": "https://coinfello.com/terms-of-use"
+}

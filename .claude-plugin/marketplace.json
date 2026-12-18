@@ -1,0 +1,15 @@
+{
+  "name": "coinfello",
+  "description": "CoinFello for AI agents",
+  "owner": {
+    "name": "CoinFello",
+    "url": "https://coinfello.com"
+  },
+  "plugins": [
+    {
+      "name": "coinfello",
+      "source": "./",
+      "description": "Crypto wallet and onchain agent for your AI agent: balances, quotes, swaps, bridges, sends, earn, Hyperliquid perps and automations, inside a daily limit you set."
+    }
+  ]
+}
