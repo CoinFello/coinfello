@@ -3,7 +3,7 @@
   "name": "com.coinfello/coinfello",
   "title": "CoinFello",
   "description": "Read a crypto wallet and swap, bridge, send, earn and automate onchain, inside a daily limit.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://docs.coinfello.com/agent/mcp",
   "repository": {
     "url": "https://github.com/CoinFello/coinfello",

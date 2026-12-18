@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "coinfello",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Crypto wallet and onchain agent for your AI agent: balances, quotes, swaps, bridges, sends, earn, Hyperliquid perps and automations, inside a daily limit you set.",
   "author": {
     "name": "CoinFello",
