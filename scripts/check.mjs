@@ -3,7 +3,8 @@
 //
 //   node scripts/check.mjs           the files in this repo agree with each other
 //   node scripts/check.mjs --live    and the skill names only tools the live
-//                                    CoinFello MCP server lists
+//                                    CoinFello MCP server lists, and the
+//                                    registry icons load
 //
 // The skill is a copy of the one CoinFello's server repo keeps next to the
 // tools it describes. The --live check is what catches this copy going stale.
@@ -43,6 +44,17 @@ for (const [file, url] of Object.entries(urls)) {
 }
 if (manifests['server.json'].description.length > 100) {
   fail('server.json description is over the registry limit of 100 characters')
+}
+
+// ---- the registry icons come from the server's own host
+// The images live in the web app, not here, so --live also fetches them.
+const icons = manifests['server.json'].icons ?? []
+const serverOrigin = new URL(SERVER_URL).origin
+if (icons.length === 0) fail('server.json has no icons')
+for (const icon of icons) {
+  if (!icon.src.startsWith(`${serverOrigin}/`)) {
+    fail(`server.json icon ${icon.src} is not served by ${serverOrigin}`)
+  }
 }
 
 // ---- the skill follows the Agent Skills format
@@ -150,6 +162,15 @@ if (process.argv.includes('--live')) {
       }
     }
     console.log(`checked the skill against ${tools.length} live tools`)
+  }
+  for (const icon of icons) {
+    const response = await fetch(icon.src, {
+      headers: { 'user-agent': 'coinfello-plugin-check/1.0' }
+    })
+    const type = response.headers.get('content-type')?.split(';')[0]
+    if (!response.ok || type !== icon.mimeType) {
+      fail(`server.json icon ${icon.src} answered ${response.status} ${type}, not ${icon.mimeType}`)
+    }
   }
 }
 
